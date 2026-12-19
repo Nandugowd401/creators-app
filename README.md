@@ -68,7 +68,7 @@ For production, set `OTP_TEST_MODE=false` and upgrade the Twilio account (or use
 
 ## Forgot Password (Email)
 
-"Forgot password?" → "Send Reset Link" emails a **real password reset link** to the entered address using **Nodemailer** (Gmail SMTP). This works for **any email address** that has an account.
+"Forgot password?" → "Send Reset Link" emails a **real password reset link** to the entered address, using the **Brevo** email API in production (Render) or **Nodemailer** + Gmail SMTP locally. This works for **any email address** that has an account.
 
 - The link opens `/reset-password`, where the user sets a new password (same strength rules as signup).
 - The link is valid for **30 minutes** and works **once**. Only a SHA-256 hash of the token is stored in the database.
@@ -84,7 +84,8 @@ Copy `server/.env.example` to `server/.env` and fill in:
 | `MONGODB_URI` | MongoDB Atlas connection string (falls back to `server/data/db.json` if missing or unreachable) |
 | `CLIENT_URL` | Frontend URL used in reset-password links (default `http://localhost:5173`) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | SMTP login for sending emails (for Gmail, `SMTP_PASS` is a 16-character App Password) |
-| `MAIL_FROM` | Optional "From" name/address for emails |
+| `MAIL_FROM_NAME`, `MAIL_FROM_EMAIL` | "From" name and address for emails (with Brevo, the address must be a verified sender) |
+| `BREVO_API_KEY` | Brevo API key. If set, emails go through Brevo's HTTPS API instead of SMTP (needed on Render's free plan, which blocks SMTP ports) |
 | `SMS_PROVIDER` | `twilio`, `fast2sms`, or `console` (prints the OTP in the server log) |
 | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE_NUMBER` | Twilio credentials |
 | `FAST2SMS_API_KEY` | Fast2SMS key (Indian numbers only), if `SMS_PROVIDER=fast2sms` |
